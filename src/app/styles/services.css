@@ -1,0 +1,21 @@
+/* ================= LIGHT HERO ================= */
+
+.services-hero.light {
+  padding: 9rem 2rem 6rem;
+  background:
+    radial-gradient(900px 400px at 20% 10%, #dbeafe, transparent),
+    linear-gradient(180deg, #f8fafc, #ffffff);
+}
+
+.services-hero h1 {
+  margin-top: 1.2rem;
+  font-size: clamp(2.6rem, 4.5vw, 3.6rem);
+  font-weight: 800;
+  color: #020617;
+}
+
+.services-hero p {
+  margin-top: 1.4rem;
+  max-width: 520px;
+  color: #475569;
+}
