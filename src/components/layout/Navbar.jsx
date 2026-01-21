@@ -1,21 +1,40 @@
+"use client";
+
+import { useState } from "react";
 import "@/app/styles/style.css";
 
 export default function Navbar() {
+  const [open, setOpen] = useState(false);
+
   return (
     <nav className="navbar">
       <div className="container">
-        <span className="logo"><a href="/">Growvia</a></span>
+        <span className="logo">
+          <a href="/">Growvia</a>
+        </span>
 
-        <ul className="nav-links">
-          <li><a href="/">Home</a></li>
-          <li><a href="/about">About</a></li>
-          <li><a href="/services">Services</a></li>
-          <li><a href="/contact">Contact</a></li>
+        <ul className={`nav-links ${open ? "open" : ""}`}>
+          <li><a href="/" onClick={() => setOpen(false)}>Home</a></li>
+          <li><a href="/about" onClick={() => setOpen(false)}>About</a></li>
+          <li><a href="/services" onClick={() => setOpen(false)}>Services</a></li>
+          <li><a href="/contact" onClick={() => setOpen(false)}>Contact</a></li>
         </ul>
 
-        <a href="/contact" className="btn-contact">Contact Us</a>
+        <a href="/contact" className="btn-contact desktop-only">
+          Contact Us
+        </a>
+
+        {/* Hamburger */}
+        <button
+          className={`hamburger ${open ? "active" : ""}`}
+          onClick={() => setOpen(!open)}
+          aria-label="Toggle menu"
+        >
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
       </div>
     </nav>
   );
 }
-

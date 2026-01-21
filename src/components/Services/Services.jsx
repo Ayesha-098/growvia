@@ -15,9 +15,6 @@ export default function Services() {
             <a href="/services" className="button">
               View all
             </a>
-            <a href="/contact" className="button">
-              Contact
-            </a>
           </div>
         </div>
 

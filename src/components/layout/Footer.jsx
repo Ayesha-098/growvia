@@ -27,11 +27,10 @@ export default function Footer() {
           </div>
 
           <div className="footer-links">
-            <h3>Services</h3>
+            <h3>Policies</h3>
             <ul>
-              <li><a href="/web">Web Development</a></li>
-              <li><a href="/content">Content writing</a></li>
-              <li><a href="/design">Brand Design</a></li>
+              <li><a href="/privacy-policy">Privacy Policy</a></li>
+              <li><a href="/terms-of-service">Terms of Service</a></li>
             </ul>
           </div>
         </div>
