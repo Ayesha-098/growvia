@@ -1,5 +1,6 @@
 "use client";
 import StatCard from "./StatCard";
+import SectionBadge from "../common/SectionBadge";
 
 export default function AboutPhilosophyStats() {
   return (
@@ -8,7 +9,7 @@ export default function AboutPhilosophyStats() {
         
         {/* LEFT — PHILOSOPHY */}
         <div className="philosophy-content">
-          <span className="eyebrow">Our Philosophy</span>
+          <SectionBadge text="Our Philosophy" />
           <h2>
             Design With Purpose.<br />
             Build For Growth.
