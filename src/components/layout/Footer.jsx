@@ -1,6 +1,7 @@
 "use client";
 
-import { FaFacebookF, FaTwitter, FaLinkedinIn, FaInstagram } from "react-icons/fa";
+import { FaFacebookF, FaLinkedinIn, FaInstagram } from "react-icons/fa";
+import { SiUpwork } from "react-icons/si";
 
 export default function Footer() {
   return (
@@ -42,10 +43,10 @@ export default function Footer() {
           <p>growvia.dev@gmail.com</p>
 
           <div className="footer-social">
-            <a href="#"><FaFacebookF /></a>
-            <a href="#"><FaTwitter /></a>
-            <a href="#"><FaLinkedinIn /></a>
-            <a href="#"><FaInstagram /></a>
+            <a href="https://www.facebook.com/profile.php?id=61586816594653" rel="noopener noreferrer" target="__blank"><FaFacebookF /></a>
+            <a href="#" rel="noopener noreferrer" target="__blank"><SiUpwork /></a>
+            <a href="#" rel="noopener noreferrer" target="__blank"><FaLinkedinIn /></a>
+            <a href="https://www.instagram.com/growvia.dev/" rel="noopener noreferrer" target="__blank"><FaInstagram /></a>
           </div>
         </div>
       </div>
