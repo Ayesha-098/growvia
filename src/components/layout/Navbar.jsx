@@ -36,6 +36,11 @@ export default function Navbar() {
               Contact
             </a>
           </li>
+          <li>
+            <a href="/portfolio" onClick={() => setOpen(false)}>
+              Portfolio
+            </a>
+          </li>
         </ul>
 
         <a href="/contact" className="btn-contact desktop-only">
