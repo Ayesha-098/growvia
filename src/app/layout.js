@@ -6,7 +6,7 @@ import Footer from "@/components/layout/Footer";
 
 export const metadata = {
   title: "Growvia",
-  description: "Full-stack web development and conversion copywriting under one roof.",
+  description: "Full-stack web development and conversion content writing under one roof.",
 };
 
 export default function RootLayout({ children }) {

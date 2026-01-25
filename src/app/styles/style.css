@@ -32,15 +32,21 @@ html, body {
   justify-content: space-between;
 }
 
-/* Logo */
-.logo {
-  font-size: 1.8rem;
-  font-weight: 700;
-  color: #0f172a;
-  letter-spacing: 1px;
-  cursor: pointer;
-  transition: color 0.3s;
+.logo a {
+  display: flex;
+  align-items: center;
 }
+
+.logo-img {
+  height: 60px;
+  width: auto;
+  object-fit: contain;
+  transform: scale(1.6);     /* this enlarges the visible mark */
+  transform-origin: left center;
+}
+
+
+
 
 /* Centered nav links */
 .nav-links {
@@ -1900,3 +1906,4 @@ html, body {
     gap: 2rem;
   }
 }
+

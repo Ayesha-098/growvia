@@ -18,7 +18,7 @@ export default function Contact() {
               <FaEnvelope />
               <div>
                 <span>Email</span>
-                <p>example@gmail.com</p>
+                <p>growvia.dev@gmail.com</p>
               </div>
             </div>
 
@@ -26,7 +26,7 @@ export default function Contact() {
               <FaPhoneAlt />
               <div>
                 <span>Phone</span>
-                <p>+92 XXX XXXXXXX</p>
+                <p>+92 333 4390538</p>
               </div>
             </div>
 

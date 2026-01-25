@@ -38,8 +38,8 @@ export default function Footer() {
         {/* RIGHT: Newsletter */}
         <div className="footer-newsletter">
           <h3>Message Us</h3>
-          <p>+92 XXX XXXXXXX</p>
-          <p>example@gmail.com</p>
+          <p>+92 333 4390538</p>
+          <p>growvia.dev@gmail.com</p>
 
           <div className="footer-social">
             <a href="#"><FaFacebookF /></a>

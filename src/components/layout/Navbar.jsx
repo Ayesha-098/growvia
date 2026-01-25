@@ -10,14 +10,32 @@ export default function Navbar() {
     <nav className="navbar">
       <div className="container">
         <span className="logo">
-          <a href="/">Growvia</a>
+          <a href="/">
+            <img src="/assets/logo.png" alt="Growvia Logo" className="logo-img" />
+          </a>
         </span>
 
         <ul className={`nav-links ${open ? "open" : ""}`}>
-          <li><a href="/" onClick={() => setOpen(false)}>Home</a></li>
-          <li><a href="/about" onClick={() => setOpen(false)}>About</a></li>
-          <li><a href="/services" onClick={() => setOpen(false)}>Services</a></li>
-          <li><a href="/contact" onClick={() => setOpen(false)}>Contact</a></li>
+          <li>
+            <a href="/" onClick={() => setOpen(false)}>
+              Home
+            </a>
+          </li>
+          <li>
+            <a href="/about" onClick={() => setOpen(false)}>
+              About
+            </a>
+          </li>
+          <li>
+            <a href="/services" onClick={() => setOpen(false)}>
+              Services
+            </a>
+          </li>
+          <li>
+            <a href="/contact" onClick={() => setOpen(false)}>
+              Contact
+            </a>
+          </li>
         </ul>
 
         <a href="/contact" className="btn-contact desktop-only">
