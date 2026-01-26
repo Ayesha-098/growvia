@@ -1,7 +1,7 @@
 // components/PortfolioCard.jsx
 import React from "react";
 
-const PortfolioCard = ({ title, description, tech, liveLink, codeLink, image }) => {
+const PortfolioCard = ({ title, description, tech, liveLink, image }) => {
   return (
     <div className="portfolio-card">
       <img src={image} alt={title} className="portfolio-image" />

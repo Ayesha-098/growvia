@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 import { testimonials } from "@/data/testimonials";
 import SectionBadge from "../common/SectionBadge";
 
@@ -11,97 +11,115 @@ const StarIcon = () => (
 );
 
 export default function Testimonial() {
-  const visible = 3;
+  const [index, setIndex] = useState(0);
+  const [visible, setVisible] = useState(3);
+
   const total = testimonials.length;
 
-  const [index, setIndex] = useState(0);
-  const trackRef = useRef(null);
-
-  const extendedTestimonials = [
-    ...testimonials,
-    ...testimonials.slice(0, visible),
-  ];
-
+  // Responsive slides
   useEffect(() => {
+    const handleResize = () => {
+      if (window.innerWidth < 640) setVisible(1);
+      else if (window.innerWidth < 1024) setVisible(2);
+      else setVisible(3);
+    };
+    handleResize();
+    window.addEventListener("resize", handleResize);
+    return () => window.removeEventListener("resize", handleResize);
+  }, []);
+
+  // Auto-slide for scroll-snap
+  useEffect(() => {
+    const carousel = document.getElementById("testimonial-carousel");
+
     const interval = setInterval(() => {
-      setIndex((prev) => prev + 1);
+      const steps = Math.max(total - visible + 1, 1); // calculate steps here
+      setIndex((prev) => {
+        const nextIndex = (prev + 1) % steps;
+        if (carousel) {
+          carousel.scrollTo({
+            left: (carousel.scrollWidth / total) * nextIndex,
+            behavior: "smooth",
+          });
+        }
+        return nextIndex;
+      });
     }, 3000);
 
     return () => clearInterval(interval);
-  }, []);
+  }, [total, visible]); // only stable values
 
-  useEffect(() => {
-    if (index === total) {
-      setTimeout(() => {
-        if (trackRef.current) {
-          trackRef.current.style.transition = "none";
-          setIndex(0);
-          trackRef.current.offsetHeight;
-          trackRef.current.style.transition =
-            "transform 0.7s ease-in-out";
-        }
-      }, 700);
-    }
-  }, [index, total]);
+  const steps = Math.max(total - visible + 1, 1); // for rendering dots
 
   return (
     <section className="testimonial-section">
       <div className="testimonial-container">
         <div className="testimonial-header">
           <SectionBadge text="Testimonials" />
-          <h2 className="testimonial-heading">
-            What Clients Say About Us
-          </h2>
+          <h2 className="testimonial-heading">What Clients Say About Us</h2>
         </div>
 
-        <div className="testimonial-carousel">
-          <div
-            ref={trackRef}
-            className="testimonial-track"
-            style={{
-              transform: `translateX(-${index * (100 / visible)}%)`,
-            }}
-          >
-            {extendedTestimonials.map((t, i) => (
-              <div className="testimonial-slide" key={i}>
-                <div className="testimonial-card">
-                  <div className="testimonial-quote">“</div>
-
-                  <div className="testimonial-stars">
-                    {[...Array(5)].map((_, i) => (
-                      <StarIcon key={i} />
-                    ))}
-                  </div>
-
-                  <p className="testimonial-message">{t.message}</p>
-
-                  <div className="testimonial-footer">
-                    <img
-                      src={t.avatar}
-                      alt={t.name}
-                      className="testimonial-avatar"
-                    />
-                    <div>
-                      <div className="testimonial-name">{t.name}</div>
-                      <div className="testimonial-role">{t.role}</div>
-                    </div>
+        <div
+          id="testimonial-carousel"
+          className="testimonial-carousel"
+          style={{
+            display: "flex",
+            overflowX: "auto",
+            scrollSnapType: "x mandatory",
+            scrollBehavior: "smooth",
+            gap: "1rem",
+            paddingBottom: "1rem",
+          }}
+        >
+          {testimonials.map((t, i) => (
+            <div
+              key={i}
+              className="testimonial-slide"
+              style={{
+                flex: `0 0 ${100 / visible}%`,
+                scrollSnapAlign: "start",
+              }}
+            >
+              <div className="testimonial-card" style={{ padding: "1rem" }}>
+                <div className="testimonial-quote">“</div>
+                <div className="testimonial-stars">
+                  {[...Array(5)].map((_, i) => (
+                    <StarIcon key={i} />
+                  ))}
+                </div>
+                <p className="testimonial-message">{t.message}</p>
+                <div className="testimonial-footer">
+                  <img src={t.avatar} alt={t.name} className="testimonial-avatar" />
+                  <div>
+                    <div className="testimonial-name">{t.name}</div>
+                    <div className="testimonial-role">{t.role}</div>
                   </div>
                 </div>
               </div>
-            ))}
-          </div>
+            </div>
+          ))}
         </div>
 
-        <div className="testimonial-dots">
-          {Array(total)
-            .fill(0)
-            .map((_, i) => (
-              <button
-                key={i}
-                className={`dot ${i === index % total ? "active" : ""}`}
-                onClick={() => setIndex(i)}
-              />
-            ))}
+        <div
+          className="testimonial-dots"
+          style={{ textAlign: "center", marginTop: "1rem" }}
+        >
+          {Array.from({ length: steps }).map((_, i) => (
+            <button
+              key={i}
+              className={`dot ${i === index ? "active" : ""}`}
+              onClick={() => setIndex(i)}
+              style={{
+                width: "8px",
+                height: "8px",
+                borderRadius: "50%",
+                margin: "0 4px",
+                background: i === index ? "#111" : "#ccc",
+                border: "none",
+                cursor: "pointer",
+              }}
+            />
+          ))}
         </div>
       </div>
     </section>
