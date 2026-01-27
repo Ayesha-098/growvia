@@ -46,7 +46,7 @@ export default function Footer() {
           <div className="footer-social">
             <a href="https://www.facebook.com/profile.php?id=61586816594653" rel="noopener noreferrer" target="__blank"><FaFacebookF /></a>
             <a href="#" rel="noopener noreferrer" target="__blank"><SiUpwork /></a>
-            <a href="#" rel="noopener noreferrer" target="__blank"><FaLinkedinIn /></a>
+            <a href="https://www.linkedin.com/company/growvia-dev/" rel="noopener noreferrer" target="__blank"><FaLinkedinIn /></a>
             <a href="https://www.instagram.com/growvia.dev/" rel="noopener noreferrer" target="__blank"><FaInstagram /></a>
           </div>
         </div>
