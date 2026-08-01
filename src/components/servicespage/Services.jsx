@@ -5,48 +5,57 @@ import ServiceCard from "../Services/ServiceCard";
 
 const servicesData = [
   {
-    title: "Web Development",
-    text: "High-performance websites built for scale, speed, and long-term growth.",
+    title: "Educational Websites",
+    text: "Professional websites designed to showcase your institution, build trust, and make it easier for students and parents to connect with you.",
     points: [
-      "Next.js & modern stacks",
-      "SEO & performance optimized",
-      "Clean, maintainable code",
+      "School & academy websites",
+      "Tutor portfolios",
+      "Responsive, mobile-first design",
     ],
   },
   {
-    title: "Content Writing",
-    text: "Words that guide users, remove doubt, and drive action.",
+    title: "Learning Platforms",
+    text: "Custom platforms that streamline online education and improve the learning experience for students, teachers, and administrators.",
     points: [
-      "Landing page copy",
-      "Brand voice alignment",
-      "Psychology-backed messaging",
+      "Learning Management Systems (LMS)",
+      "Student & teacher dashboards",
+      "Online course platforms",
     ],
   },
   {
-    title: "E-commerce",
-    text: "Creating scalable online stores using Shopify with seamless checkout and cart systems.",
+    title: "Content & SEO",
+    text: "Strategic content that improves search visibility, builds authority, and helps educational organizations reach the right audience.",
     points: [
-      "Full store setup",
-      "Complete checkout + payment integration",
-      "Store made easy",
+      "SEO-focused website copy",
+      "Educational blogs & landing pages",
+      "Keyword research & optimization",
     ],
   },
   {
-    title: "SEO based Content",
-    text: "Writing content that ranks and drives organic traffic with desired keywords.",
+    title: "UI/UX Design",
+    text: "Thoughtfully designed user experiences that are intuitive, accessible, and built around the needs of educators and learners.",
     points: [
-      "Keyword research",
-      "Analytics & optimization",
-      "Conversion-focused UX",
+      "User research & wireframes",
+      "Interactive prototypes",
+      "Responsive interface design",
     ],
   },
   {
     title: "Branding & Identity",
-    text: "Helping you craft a strong brand identity with logos, color schemes, and visual language that resonates with your audience.",
+    text: "Create a memorable educational brand with a consistent visual identity that inspires confidence and recognition.",
     points: [
-      "Logos and color schemes",
-      "Visual language",
-      "Brand strategy",
+      "Logo & visual identity",
+      "Brand guidelines & color systems",
+      "Typography & design assets",
+    ],
+  },
+  {
+    title: "Website Care & Growth",
+    text: "Your website shouldn't stop evolving after launch. We provide ongoing improvements to keep your digital presence fast, secure, and effective.",
+    points: [
+      "Website maintenance & updates",
+      "Performance optimization",
+      "Technical support & improvements",
     ],
   },
 ];

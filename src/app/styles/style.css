@@ -109,157 +109,264 @@ html, body {
 }
 
 
+/* =========================
+        HERO SECTION
+========================= */
 
 .hero-section {
   position: relative;
-  width: 100%; /* make full width */
-  min-height: 100vh; /* optional, makes hero cover viewport height */
+  width: 100%;
+  min-height: 100vh;
   padding: 6rem 2rem;
   display: flex;
   align-items: center;
   overflow: hidden;
-  z-index: 1;
+  isolation: isolate;
 }
 
+/* Background Glow */
 .hero-section::before {
-  content: '';
+  content: "";
   position: absolute;
-  top: 0;
-  left: 0;
-  width: 100vw;  /* full viewport width */
-  height: 100%;  /* full section height */
-  background: url('https://images.unsplash.com/photo-1612832021271-8c3d4c7f3c0c?auto=format&fit=crop&w=1920&q=80')
-    center/cover no-repeat;
-  opacity: 0.15;
-  filter: blur(40px);
-  z-index: 0;
+  inset: 0;
+
+  background:
+    radial-gradient(circle at 15% 30%, rgba(58, 91, 255, 0.18), transparent 35%),
+    radial-gradient(circle at 85% 70%, rgba(87, 114, 255, 0.15), transparent 40%),
+    linear-gradient(to bottom, #ffffff, #f8fbff);
+
+  z-index: -2;
 }
 
-/* Layout wrapper stays same but relative for animations */
+/* Decorative Blobs */
+.hero-section::after {
+  content: "";
+  position: absolute;
+  width: 600px;
+  height: 600px;
+  right: -180px;
+  top: -120px;
+
+  background: rgba(79, 70, 229, 0.12);
+  filter: blur(120px);
+  border-radius: 50%;
+
+  z-index: -1;
+}
+
+/* =========================
+        WRAPPER
+========================= */
+
 .hero-wrapper {
+  max-width: 1320px;
+  width: 100%;
+
+  margin: 0 auto;
+
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 4rem;
+
+  gap: 5rem;
   position: relative;
-  z-index: 1;
 }
 
-/* Left content */
+/* =========================
+      LEFT CONTENT
+========================= */
+
 .hero-content {
   flex: 1;
   display: flex;
   flex-direction: column;
   gap: 1.5rem;
-  animation: fadeInUp 1s ease forwards;
+
+  animation: fadeInUp 0.9s ease forwards;
 }
 
-/* Hero title */
 .hero-title {
-  font-size: 3.5rem;
+  font-size: 3.3rem;
   font-weight: 700;
-  font-family: 'Poppins', sans-serif;
-  line-height: 1.2;
+  line-height: 1.15;
+  font-family: "Poppins", sans-serif;
   color: #0f172a;
-  animation: fadeIn 1.5s ease forwards;
 }
 
 .highlight {
-  background: linear-gradient(90deg, #2563eb, #4f46e5);
+  background: linear-gradient(
+    135deg,
+    #113481,
+    #0c045a
+  );
+
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
 }
 
-/* Subtitle */
 .hero-subtitle {
-  font-size: 1.25rem;
+  font-size: 1.08rem;
   color: #64748b;
-  line-height: 1.8;
-  max-width: 520px;
-  animation: fadeIn 2s ease forwards;
+  line-height: 1.9;
+  max-width: 540px;
 }
 
-/* CTA button */
 .hero-cta {
-  margin-top: 2rem;
-  animation: fadeIn 2.5s ease forwards;
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  margin-top: 1.5rem;
 }
 
-/* Right image */
+.hero-cta-secondary {
+  font-weight: 600;
+  color: #1e1b4b;
+  text-decoration: none;
+  transition: .25s;
+}
+
+.hero-cta-secondary:hover {
+  color: #1b4399;
+  transform: translateX(4px);
+}
+
+/* =========================
+      HERO IMAGE
+========================= */
+
 .hero-image-wrapper {
+  flex: 1;
+  position: relative;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  transform: translateY(-25px);
+
   animation: floatUpDown 6s ease-in-out infinite;
 }
 
+.hero-image-wrapper::before{
+  content:"";
+  position:absolute;
+
+  width:520px;
+  height:520px;
+
+  border-radius:50%;
+
+  background:
+  radial-gradient(circle,
+  rgba(59,130,246,.18),
+  transparent 70%);
+
+  filter:blur(50px);
+
+  z-index:-1;
+}
+
 .hero-image {
-  width: 500px;
-  border-radius: 24px;
-  object-fit: cover;
-  transition: transform 0.5s ease;
+  width: 680px;
+  max-width: 100%;
+  object-fit: contain;
+
+  transition:
+    transform .45s ease,
+    filter .45s ease;
 }
 
-.hero-image-wrapper:hover .hero-image {
-  transform: scale(1.05) rotate(-1deg);
+.hero-image-wrapper:hover .hero-image{
+  transform:scale(1.03);
+  filter:drop-shadow(0 30px 60px rgba(0,0,0,.15));
 }
 
-/* Animations */
-@keyframes fadeIn {
-  0% { opacity: 0; transform: translateY(20px); }
-  100% { opacity: 1; transform: translateY(0); }
-}
-
-@keyframes fadeInUp {
-  0% { opacity: 0; transform: translateY(40px); }
-  100% { opacity: 1; transform: translateY(0); }
-}
-
-@keyframes floatUpDown {
-  0%, 100% { transform: translateY(0px); }
-  50% { transform: translateY(-20px); }
-}
+/* =========================
+        BUTTON
+========================= */
 
 .button {
-  position: relative;
   display: inline-flex;
   align-items: center;
   justify-content: center;
 
   padding: 0.95rem 2.6rem;
+
   border-radius: 999px;
 
   background: linear-gradient(
     135deg,
-    rgba(43, 39, 124, 0.95),
-    rgba(12, 28, 63, 0.95)
+    #2b277c,
+    #111b59
   );
-  color: #ffffff;
 
-  font-weight: 600;
-  font-size: 0.95rem;
-  letter-spacing: 0.3px;
+  color: #fff;
+
   text-decoration: none;
 
-  box-shadow:
-    0 10px 30px rgba(79, 70, 229, 0.35),
-    inset 0 0 0 1px rgba(255, 255, 255, 0.25);
+  font-weight: 600;
+  font-size: .95rem;
 
-  backdrop-filter: blur(6px);
-  -webkit-backdrop-filter: blur(6px);
+  box-shadow:
+    0 12px 30px rgba(59,130,246,.28),
+    inset 0 0 0 1px rgba(255,255,255,.2);
 
   transition:
-    transform 0.25s ease,
-    box-shadow 0.25s ease,
-    background 0.25s ease;
+    transform .25s,
+    box-shadow .25s;
 }
 
-.button:hover {
-  transform: translateY(-3px);
+.button:hover{
+  transform:translateY(-3px);
+
   box-shadow:
-    0 18px 45px rgba(79, 70, 229, 0.45),
-    inset 0 0 0 1px rgba(255, 255, 255, 0.35);
+    0 18px 45px rgba(59,130,246,.35),
+    inset 0 0 0 1px rgba(255,255,255,.3);
 }
 
-.button:active {
-  transform: translateY(-1px);
+.button:active{
+  transform:translateY(-1px);
+}
+
+/* =========================
+      ANIMATIONS
+========================= */
+
+@keyframes fadeIn{
+  from{
+    opacity:0;
+    transform:translateY(20px);
+  }
+
+  to{
+    opacity:1;
+    transform:translateY(0);
+  }
+}
+
+@keyframes fadeInUp{
+  from{
+    opacity:0;
+    transform:translateY(35px);
+  }
+
+  to{
+    opacity:1;
+    transform:translateY(0);
+  }
+}
+
+@keyframes floatUpDown{
+
+  0%,
+  100%{
+    transform:translateY(-25px);
+  }
+
+  50%{
+    transform:translateY(-37px);
+  }
+
 }
 
 

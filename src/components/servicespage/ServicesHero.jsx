@@ -9,7 +9,7 @@ export default function ServicesHero() {
           Our Services
         </h1>
         <p>
-          We offer a range of services to help your business thrive in the digital world, from web development to content writing.
+          We help schools, academies, tutors, and EdTech businesses build impactful digital experiences that inspire learning, strengthen credibility, and support long-term growth.
         </p>
       </div>
     </section>

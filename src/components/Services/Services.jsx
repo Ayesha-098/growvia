@@ -20,32 +20,32 @@ export default function Services() {
 
         <div className="services-grid">
           <ServiceCard
-            title="Web Development"
-            text="High-performance websites built for scale, speed, and long-term growth."
+            title="Educational Websites"
+            text="Professional websites designed to showcase your institution, build trust, and make it easier for students and parents to connect with you."
             points={[
-              "Next.js & modern stacks",
-              "SEO & performance optimized",
-              "Clean, maintainable code",
+              "School & academy websites",
+              "Tutor portfolios",
+              "Responsive, mobile-first design",
             ]}
           />
 
           <ServiceCard
-            title="Content Writing"
-            text="Words that guide users, remove doubt, and drive action."
+            title="Content & SEO"
+            text="Strategic content that improves search visibility, builds authority, and helps educational organizations reach the right audience."
             points={[
-              "Landing page copy",
-              "Brand voice alignment",
-              "Psychology-backed messaging",
+              "SEO-focused website copy",
+              "Educational blogs & landing pages",
+              "Keyword research & optimization",
             ]}
           />
 
           <ServiceCard
-            title="E-commerce"
-            text="Creating scalable online stores using Shopify with seamless checkout systems."
+            title="Learning Platforms"
+            text="Custom platforms that streamline online education and improve the learning experience for students, teachers, and administrators."
             points={[
-              "Full store setup",
-              "Complete checkout + payment integration",
-              "Store made easy",
+              "Learning Management Systems (LMS)",
+              "Student & teacher dashboards",
+              "Online course platforms",
             ]}
           />
         </div>

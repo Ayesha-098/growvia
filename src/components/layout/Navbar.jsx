@@ -44,7 +44,7 @@ export default function Navbar() {
         </ul>
 
         <a href="/contact" className="btn-contact desktop-only">
-          Contact Us
+          Get Started
         </a>
 
         {/* Hamburger */}

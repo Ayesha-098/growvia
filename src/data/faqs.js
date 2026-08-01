@@ -2,24 +2,34 @@
 
 export const faqs = [
   {
-    question: "What services do you offer?",
+    question: "What services does Growvia offer?",
     answer:
-      "We build websites, write copy that converts, and provide full digital solutions for brands of all sizes.",
+      "We specialize in websites and digital solutions for schools, academies, tutors, and EdTech businesses. Our services include educational websites, Learning Management Systems (LMS), student dashboards, UI/UX design, SEO-focused content, branding, and custom web applications.",
   },
   {
     question: "How long does a project take?",
     answer:
-      "Depending on the scope, projects typically take between 2 to 8 weeks from start to launch.",
+      "Project timelines depend on the scope and complexity. Most websites are completed within 2–6 weeks, while custom platforms such as LMS solutions or student portals typically take 6–12 weeks",
   },
   {
     question: "Do you provide support after launch?",
     answer:
-      "Yes! We offer ongoing support and maintenance to ensure your website runs smoothly.",
+      "Yes. We offer ongoing maintenance, performance optimization, security updates, and technical support to keep your website or platform running smoothly as your organization grows.",
   },
   {
-    question: "Can I request custom features?",
+    question: "Can you build custom features for our Institution?",
     answer:
-      "Absolutely! We tailor solutions to your needs and implement custom features wherever possible.",
+      "Absolutely. We develop tailored solutions based on your requirements, including student dashboards, teacher portals, online course platforms, admission systems, resource libraries, and other custom educational tools.",
+  },
+  {
+    question: "Will our website be mobile-friendly?",
+    answer:
+      "Yes. Every website and platform we build is fully responsive, ensuring a seamless experience across desktops, tablets, and smartphones.",
+  },
+  {
+    question: "Do you optimize websites for search engines?",
+    answer:
+      "Yes. We follow SEO best practices, including optimized content, technical SEO, fast performance, and user-friendly structure to help your institution improve its online visibility.",
   },
 ];
 

@@ -7,31 +7,35 @@ export default function Hero() {
         {/* Left Content */}
         <div className="hero-content">
           <h1 className="hero-title">
-            We build <span className="highlight">websites</span> and write{" "}
-            <span className="highlight">content</span> that{" "}
-            <span className="highlight">converts</span>
+            Building <span className="highlight">Digital Experiences</span> That
+            Transform <span className="highlight">Education</span>
           </h1>
 
           <p className="hero-subtitle">
-            Full-stack development paired with conversion-focused copywriting,
-            delivered together so your site doesn’t just look good but also perform
+            We design and develop high-performing websites and learning
+            platforms for schools, academies, tutors, and EdTech businesses to
+            grow their online presence.
           </p>
 
           <div className="hero-cta">
-            <Button><a href="/services">Get Started</a></Button>
+            <Button>
+              <a href="/services">Contact Us</a>
+            </Button>
+            <a href="/portfolio" className="hero-cta-secondary">
+              View Our Work →
+            </a>
           </div>
         </div>
 
         {/* Right Image */}
         <div className="hero-image-wrapper">
           <img
-            src="/assets/hero.png"
+            src="/assets/hero5.png"
             alt="Hero Illustration"
             className="hero-image"
           />
         </div>
       </div>
     </section>
-
   );
 }

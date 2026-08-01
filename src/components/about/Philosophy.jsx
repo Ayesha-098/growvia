@@ -6,18 +6,19 @@ export default function AboutPhilosophyStats() {
   return (
     <section className="about-philosophy-stats">
       <div className="container philosophy-stats-grid">
-        
         {/* LEFT — PHILOSOPHY */}
         <div className="philosophy-content">
           <SectionBadge text="Our Philosophy" />
           <h2>
-            Design With Purpose.<br />
-            Build For Growth.
+            Design With Learning.
+            <br />
+            Built For Growth.
           </h2>
           <p>
-            We don’t believe in decoration disguised as design.
-            Every layout, line of copy, and interaction exists to move
-            the business forward.
+            Great digital experiences don't happen by chance. Every website,
+            platform, and interface we create is designed with purpose, making
+            it easier for students to learn, educators to teach, and
+            institutions to connect with their communities.
           </p>
 
           <ul className="philosophy-points">
@@ -33,7 +34,6 @@ export default function AboutPhilosophyStats() {
           <StatCard label="Avg Conversion Lift" value={3} suffix="×" />
           <StatCard label="Client Retention" value={98} suffix="%" />
         </div>
-
       </div>
     </section>
   );
